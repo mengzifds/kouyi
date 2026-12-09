@@ -23,6 +23,9 @@
 
 👉 **最新版请到 [Releases](../../releases/latest)** 页面下载 `kouyi-arm64-v8a-*.apk`。
 
+**国内网络打不开 GitHub 时**，可用百度网盘镜像（同一个包）：
+[pan.baidu.com/s/1XF7YYbONYhtkK0DPOmkuGg](https://pan.baidu.com/s/1XF7YYbONYhtkK0DPOmkuGg?pwd=05el) 提取码 `05el`
+
 下载后建议先校验：
 
 ```bash
