@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私政策 · 离线口译</title>
+<style>
+  :root{--cream:#FBF7F0;--ink:#2F2A25;--muted:#6B6259;--teal:#2F7D76;--line:#E6DCCB}
+  body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding:30px 20px 60px}
+  h1{font-size:23px;margin:0 0 6px}
+  .date{color:var(--muted);font-size:13px;margin:0 0 22px}
+  h2{font-size:16.5px;margin:26px 0 8px;padding-left:10px;border-left:4px solid var(--teal)}
+  p,li{font-size:14.8px;color:#3D372F}
+  ul{padding-left:20px}
+  li{margin:6px 0}
+  .box{background:#E8F2EF;border:1px solid #CFE4DF;border-radius:12px;padding:14px 16px;margin:16px 0;font-size:14.5px;color:#21524D}
+  table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#F3EDE2;font-weight:600}
+  a{color:var(--teal)}
+  footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>隐私政策</h1>
+<p class="date">生效日期：2026 年 12 月 9 日　|　适用产品：离线口译（Android，包名 com.nazha.kouyi）</p>
+
+<div class="box">
+  <b>一句话说明：</b>本应用<b>不申请网络权限</b>，你的语音、文本和声纹<b>全部留在手机本地</b>，我们不收集、不存储、不上传任何个人信息。
+</div>
+
+<h2>一、我们是谁</h2>
+<p>离线口译（以下简称“本应用”）由个人开发者独立开发与维护。联系方式见文末。</p>
+
+<h2>二、我们如何处理你的信息</h2>
+<table>
+  <tr><th>信息类型</th><th>何时使用</th><th>处理方式</th><th>是否离开设备</th><th>保存期限</th></tr>
+  <tr>
+    <td>麦克风音频</td>
+    <td>仅在你说完一句、本应用进行语音识别时</td>
+    <td>在设备内存中实时转换为文字，转换完成即丢弃</td>
+    <td><b>否</b></td>
+    <td>不保存（内存即时释放）</td>
+  </tr>
+  <tr>
+    <td>识别出的文字</td>
+    <td>进行翻译与合成播报时</td>
+    <td>在设备本地完成翻译与语音合成</td>
+    <td><b>否</b></td>
+    <td>仅当前会话内显示，退出即清空</td>
+  </tr>
+  <tr>
+    <td>声纹样本</td>
+    <td>你主动使用「录声纹」功能时</td>
+    <td>保存在本应用私有目录，用于区分「我」与「对方」说话</td>
+    <td><b>否</b></td>
+    <td>直到你删除（可在应用内重新录入或卸载清除）</td>
+  </tr>
+  <tr>
+    <td>设置项（音色、语速等）</td>
+    <td>你修改设置时</td>
+    <td>保存在本机应用私有目录</td>
+    <td><b>否</b></td>
+    <td>直到卸载</td>
+  </tr>
+</table>
+
+<h2>三、我们不收集什么</h2>
+<ul>
+  <li>不收集手机号、邮箱、姓名等身份信息（本应用<b>没有注册登录</b>）</li>
+  <li>不收集设备标识符（IMEI / OAID / Android ID / MAC）</li>
+  <li>不收集位置、通讯录、短信、相册、剪贴板</li>
+  <li>不接入任何广告 SDK、统计 SDK 或推送 SDK</li>
+  <li>不做用户画像，不做行为分析</li>
+</ul>
+
+<h2>四、权限说明</h2>
+<table>
+  <tr><th>权限</th><th>用途</th><th>可否拒绝</th></tr>
+  <tr><td>麦克风（RECORD_AUDIO）</td><td>采集你说话的声音用于本地语音识别</td><td>可以。拒绝后无法使用语音功能，其他功能不受影响</td></tr>
+</table>
+<p>除上述权限外，本应用<b>不申请网络、存储、位置、相机、通讯录等任何其他权限</b>。你可以在系统「设置 → 应用 → 离线口译 → 权限」中随时撤销麦克风权限。</p>
+
+<h2>五、为什么本应用“物理上”无法上传数据</h2>
+<p>本应用的安装包中<b>不包含 INTERNET 权限</b>。在 Android 系统中，没有该权限的应用无法创建任何网络连接——这不是“承诺不上传”，而是系统层面的限制。你可以自行验证：</p>
+<p><code>aapt dump badging kouyi-arm64-v8a-v5.0.2-local.apk | grep uses-permission</code><br>输出中仅会出现 <code>android.permission.RECORD_AUDIO</code>。</p>
+
+<h2>六、第三方组件</h2>
+<p>本应用使用了若干开源组件（语音识别、语音合成、大模型推理等运行时库）与本地模型权重。它们<b>均在设备本地运行，不联网、不上报数据</b>。具体清单与许可证见 <a href="opensource.html">开源组件声明</a>。</p>
+
+<h2>七、你的权利</h2>
+<ul>
+  <li><b>撤回同意：</b>在系统设置中撤销麦克风权限，或卸载本应用</li>
+  <li><b>删除数据：</b>在应用内重新录入/清除声纹；卸载应用即清除全部本地数据（设置、声纹、已解包模型）</li>
+  <li><b>拒绝处理：</b>不使用语音功能即可，本应用不会因此限制其他功能</li>
+</ul>
+<p>由于本应用不收集、不存储、不上传任何个人信息到服务器，因此不涉及“向第三方提供”“跨境传输”等场景，也无需申请账号注销。</p>
+
+<h2>八、未成年人保护</h2>
+<p>本应用不面向未成年人单独收集任何信息，也不含广告、付费与社交功能。未成年人可在监护人指导下使用。</p>
+
+<h2>九、政策更新</h2>
+<p>如本政策发生变更，我们会在本页面更新生效日期，并在应用更新说明中提示。若变更涉及新的信息处理行为，会在应用内再次征得你的同意。</p>
+
+<h2>十、联系我们</h2>
+<p>对本政策或个人信息处理有任何疑问、意见或投诉，可通过以下方式联系：</p>
+<p>邮箱：<b>【待填联系邮箱】</b><br>问题反馈：<a href="../../issues">项目 Issues 页</a></p>
+
+<footer>© 2026 离线口译 · 保留所有权利　|　<a href="./">返回首页</a></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>离线口译 · 完全离线 不联网 不上传</title>
+<meta name="description" content="完全离线的中英双向口译 App。语音识别、翻译、语音合成都跑在手机本地，不申请网络权限。">
+<style>
+  :root{--cream:#FBF7F0;--ink:#2F2A25;--muted:#6B6259;--teal:#2F7D76;--teal-d:#25645E;--line:#E6DCCB;--card:#fff}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 56px}
+  header{text-align:center;padding:18px 0 8px}
+  h1{font-size:27px;margin:0 0 8px;letter-spacing:.5px}
+  .sub{color:var(--muted);font-size:14.5px;margin:0}
+  .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 26px}
+  .badge{background:#E8F2EF;color:var(--teal-d);border:1px solid #CFE4DF;border-radius:999px;padding:5px 12px;font-size:12.5px;white-space:nowrap}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;margin:0 0 16px;box-shadow:0 1px 2px rgba(47,42,37,.04)}
+  .card h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  .card h2::before{content:"";width:4px;height:15px;border-radius:2px;background:var(--teal)}
+  .btn{display:block;text-align:center;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;padding:15px;border-radius:12px;font-size:16.5px}
+  .btn:active{background:var(--teal-d)}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500;font-size:15px}
+  .btn + .btn{margin-top:10px}
+  .meta{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px;color:var(--muted);margin:14px 0 0}
+  .meta b{color:var(--ink);font-weight:600}
+  code{background:#F3EDE2;padding:2px 6px;border-radius:5px;font-size:12.5px;word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace}
+  ol,ul{margin:8px 0 0;padding-left:20px}
+  li{margin:7px 0}
+  .warn{background:#FDF3E7;border:1px solid #F0DCC0;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#7A5A2E}
+  details{border-top:1px solid var(--line);padding:12px 0 0;margin-top:12px}
+  details:first-of-type{border-top:none;margin-top:0;padding-top:0}
+  summary{font-size:14.5px;font-weight:600;cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"＋ ";color:var(--teal);font-weight:700}
+  details[open] summary::before{content:"－ "}
+  details p{margin:8px 0 0;font-size:13.8px;color:var(--muted)}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:28px;line-height:1.9}
+  footer a{color:var(--teal);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="assets/icon.png" alt="应用图标" width="76" height="76" style="border-radius:18px;box-shadow:0 4px 14px rgba(47,42,37,.14);margin-bottom:12px">
+    <h1>离线口译</h1>
+    <p class="sub">中英双向口译 · 全部在手机本地运行</p>
+  </header>
+
+  <div class="badges">
+    <span class="badge">不申请网络权限</span>
+    <span class="badge">不上传任何数据</span>
+    <span class="badge">飞行模式可用</span>
+    <span class="badge">无广告 · 无统计</span>
+  </div>
+
+  <div class="card">
+    <h2>下载 v5.0.2</h2>
+    <a class="btn" id="dl" href="../../releases/latest">下载 APK（1.57 GiB）</a>
+    <a class="btn ghost" href="https://github.com/" id="repo">查看源码与更新记录</a>
+    <div class="meta">
+      <span>版本</span><b>5.0.2-local（versionCode 132）</b>
+      <span>大小</span><b>1,680,993,568 字节</b>
+      <span>权限</span><b>仅「麦克风」</b>
+      <span>架构</span><b>仅 arm64-v8a（64 位）</b>
+      <span>系统</span><b>Android 8.0 及以上</b>
+      <span>sha256</span><b><code>c20593e4b5c412faed2dfe9e9f6968bbd4cdc8a7fcf74445bfbd4fbb1cc4cdaa</code></b>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>安装三步</h2>
+    <ol>
+      <li>下载 APK，点开安装（系统可能提示「未知来源」，允许即可）</li>
+      <li>首次打开会解包模型，<b>约 2-4 分钟，不要退出</b></li>
+      <li>允许麦克风权限 → 直接说话，中英自动识别</li>
+    </ol>
+    <div class="warn" style="margin-top:14px">
+      <b>装之前先确认三件事：</b>① 手机是 64 位（2019 年后的机型基本都是）② 可用存储 ≥ 3.5 GB ③ Android 8.0 以上。<br>
+      存储不足会装到一半失败；32 位老设备无法安装。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>它和别的翻译 App 有什么不同</h2>
+    <ul>
+      <li><b>真的不联网</b>：安装包里没有 INTERNET 权限，想联网也联不了 —— 你可以用 <code>aapt dump badging</code> 自己查</li>
+      <li><b>不用注册</b>：没有账号体系，不收集手机号、设备号、位置</li>
+      <li><b>语音不出手机</b>：录音只在内存里过一遍，不存文件、不上传</li>
+      <li><b>两种模式</b>：实时翻译（对着说，逐句出译文）；多人口语对话（区分「我」和「对方」，各自说各自的母语）</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>常见问题</h2>
+    <details><summary>为什么安装包有 1.6 GB？</summary>
+      <p>因为模型全部内置：翻译 907 MB + 语音识别 228 MB + 语音合成 335 MB + 声纹 52 MB。不联网就没法「首次使用再下载」，只能一次带全。装完约 3.3 GB。</p>
+    </details>
+    <details><summary>提示「解析包出错」或装不上？</summary>
+      <p>多数是三个原因：文件没下载完整（重新下载并核对 sha256）、手机是 32 位（装不了）、存储不足（需要 ≥3.5 GB 空闲）。</p>
+    </details>
+    <details><summary>怎么更新？会自动更新吗？</summary>
+      <p>不会。因为不联网，没有应用内更新。新版本会发布在 Releases 页，下载后<b>直接覆盖安装</b>即可 —— 不要先卸载，否则已解包的模型会被清掉。</p>
+    </details>
+    <details><summary>录音会不会被上传？</summary>
+      <p>不会。应用没有网络权限，物理上做不到上传。详见<a href="privacy.html">隐私政策</a>。</p>
+    </details>
+    <details><summary>支持 iOS 吗？</summary>
+      <p>暂不支持。当前版本仅 Android（arm64）。</p>
+    </details>
+  </div>
+
+  <footer>
+    <a href="privacy.html">隐私政策</a> · <a href="opensource.html">开源组件声明</a> · <a href="../../issues">问题反馈</a><br>
+    © 2026 离线口译 · 保留所有权利
+  </footer>
+
+</div>
+<script>
+  // Pages 上自动指向对应的 GitHub 仓库（避免相对路径点错）
+  (function () {
+    var m = location.hostname.match(/^([^.]+)\.github\.io$/);
+    var seg = location.pathname.split('/').filter(Boolean);
+    if (!m || !seg.length) return;
+    var gh = 'https://github.com/' + m[1] + '/' + seg[0];
+    var d = document.getElementById('dl');
+    var r = document.getElementById('repo');
+    if (d) d.href = gh + '/releases/latest';
+    if (r) r.href = gh;
+  })();
+</script>
+</body>
+</html>

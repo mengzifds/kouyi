@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开源组件声明 · 离线口译</title>
+<style>
+  :root{--cream:#FBF7F0;--ink:#2F2A25;--muted:#6B6259;--teal:#2F7D76;--line:#E6DCCB}
+  body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:30px 20px 60px}
+  h1{font-size:23px;margin:0 0 6px}
+  .date{color:var(--muted);font-size:13px;margin:0 0 20px}
+  h2{font-size:16.5px;margin:26px 0 8px;padding-left:10px;border-left:4px solid var(--teal)}
+  p,li{font-size:14.6px;color:#3D372F}
+  table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.6px}
+  th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+  th{background:#F3EDE2;font-weight:600}
+  a{color:var(--teal);word-break:break-all}
+  .note{background:#FDF3E7;border:1px solid #F0DCC0;border-radius:12px;padding:13px 15px;font-size:14px;color:#7A5A2E;margin:16px 0}
+  footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>开源组件声明</h1>
+<p class="date">更新日期：2026 年 12 月 9 日　|　适用版本：5.0.2</p>
+
+<p>离线口译在设备本地使用了以下开源软件与模型权重。它们<b>全部在手机本地运行，不联网、不上报任何数据</b>。各组件的著作权归其原作者所有，许可证以各上游仓库发布内容为准。</p>
+
+<h2>一、运行时与推理框架</h2>
+<table>
+  <tr><th>组件</th><th>用途</th><th>上游地址</th><th>许可证</th></tr>
+  <tr><td>sherpa-onnx</td><td>语音识别 / 语音合成 / 声纹 的端侧推理运行时</td><td><a href="https://github.com/k2-fsa/sherpa-onnx">github.com/k2-fsa/sherpa-onnx</a></td><td>Apache-2.0</td></tr>
+  <tr><td>onnxruntime</td><td>ONNX 模型推理内核</td><td><a href="https://github.com/microsoft/onnxruntime">github.com/microsoft/onnxruntime</a></td><td>MIT</td></tr>
+  <tr><td>llama.cpp（GGUF 推理）</td><td>本地大模型（翻译）推理</td><td><a href="https://github.com/ggml-org/llama.cpp">github.com/ggml-org/llama.cpp</a></td><td>MIT</td></tr>
+  <tr><td>Silero VAD</td><td>语音活动检测（判断你是否在说话）</td><td><a href="https://github.com/snakers4/silero-vad">github.com/snakers4/silero-vad</a></td><td>MIT</td></tr>
+</table>
+
+<h2>二、模型权重</h2>
+<table>
+  <tr><th>模型</th><th>用途</th><th>来源</th><th>许可证</th></tr>
+  <tr><td>SenseVoice</td><td>语音识别（中/英）</td><td><a href="https://github.com/FunAudioLLM/SenseVoice">github.com/FunAudioLLM/SenseVoice</a></td><td>Apache-2.0（权重许可见上游）</td></tr>
+  <tr><td>MeloTTS（zh_en）</td><td>中文与中英混读语音合成</td><td><a href="https://github.com/myshell-ai/MeloTTS">github.com/myshell-ai/MeloTTS</a></td><td>MIT（权重许可见上游）</td></tr>
+  <tr><td>Piper（en_US-lessac / en_US-ryan）</td><td>英文语音合成（女声 / 男声）</td><td><a href="https://github.com/rhasspy/piper">github.com/rhasspy/piper</a></td><td>MIT（音色许可见上游）</td></tr>
+  <tr><td>Hy-MT3（GGUF 量化版）</td><td>中英机器翻译</td><td><a href="https://huggingface.co/tencent">huggingface.co/tencent</a></td><td>以腾讯混元模型许可为准</td></tr>
+  <tr><td>3D-Speaker 声纹模型</td><td>区分「我」与「对方」说话</td><td><a href="https://github.com/modelscope/3D-Speaker">github.com/modelscope/3D-Speaker</a></td><td>Apache-2.0（权重视上游）</td></tr>
+</table>
+
+<div class="note">
+  <b>关于模型权重的使用范围：</b>上述权重随本应用一并分发，仅用于在本应用内进行端侧推理，未做任何修改后再分发，也未单独提供下载。若上游许可证对商用或再分发有额外限制，以该许可证原文为准；如权利人认为本应用的使用方式超出许可范围，请联系我们，我们会及时调整或下架。
+</div>
+
+<h2>三、其他</h2>
+<ul>
+  <li>应用界面与业务代码为本项目自有代码，闭源分发，保留所有权利。</li>
+  <li>未使用任何广告 SDK、统计分析 SDK、推送 SDK。</li>
+  <li>未引入任何会向网络发送数据的第三方库。</li>
+</ul>
+
+<h2>四、许可证原文获取</h2>
+<p>如需 Apache-2.0、MIT 等许可证全文，可在上述上游仓库根目录的 <code>LICENSE</code> 文件中获取，或来信索取。</p>
+
+<footer>© 2026 离线口译 · 保留所有权利　|　<a href="./">返回首页</a> · <a href="privacy.html">隐私政策</a></footer>
+</div>
+</body>
+</html>
